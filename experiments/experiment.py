@@ -9,7 +9,8 @@ import dagshub
 
 from sklearn.model_selection import train_test_split
 
-dagshub.init(repo_owner='newpcmine123', repo_name='test_repo', mlflow=True)
+import dagshub
+dagshub.init(repo_owner='newpcmine123', repo_name='test_new', mlflow=True)
 import mlflow
 import mlflow.sklearn
 def load_params(params_path: Path) -> dict:
@@ -22,12 +23,13 @@ mlflow.set_experiment("model-training")
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 PROCESSED_DATA_PATH = PROJECT_ROOT / "data" / "processed" / "housing_processed.csv"
 PARAMS_PATH = PROJECT_ROOT / "params.yaml"
+CONSTANTPATH = PROJECT_ROOT / "constants.yaml"
 df = pd.read_csv(PROCESSED_DATA_PATH)
 X = df.drop("price", axis=1)
 y = df["price"]
-params = load_params(PARAMS_PATH)
-test_size = params["train"]["test_size"]
-random_state = params["train"]["random_state"]
+params = load_params(CONSTANTPATH)
+test_size = params["test_sixe"]
+random_state = params["randomstate"]
     # Train-test split (controlled by params.yaml)
 X_train, X_test, y_train, y_test = train_test_split(
         X, y,

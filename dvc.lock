@@ -45,3 +45,19 @@ stages:
       hash: md5
       md5: d3e8517f642d65d5d0b40e2b7b345ab2
       size: 48101351
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: models/model.pkl
+      hash: md5
+      md5: d3e8517f642d65d5d0b40e2b7b345ab2
+      size: 48101351
+    - path: src/evaluate.py
+      hash: md5
+      md5: b010c106f4f8135c67ce4700af7d715e
+      size: 1713
+    outs:
+    - path: metrics/metrics.json
+      hash: md5
+      md5: 80229b8eef2b44a4cde16f6a5064fb41
+      size: 103
