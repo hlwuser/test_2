@@ -1,0 +1,47 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+    - path: data/raw/Housing.csv
+      hash: md5
+      md5: 801f8030dad1df22a53edfdbfa4e80f0
+      size: 29981
+    - path: src/preprocess.py
+      hash: md5
+      md5: b9a535a3cb0ea3153d16cc4ef9abfd4b
+      size: 1311
+    outs:
+    - path: data/processed/housing_processed.csv
+      hash: md5
+      md5: f11f7e6138b1e73c274a141b18a21748
+      size: 19779
+  experiment:
+    cmd: python experiments/experiment.py
+    deps:
+    - path: experiments/experiment.py
+      hash: md5
+      md5: cc4173aa240949e2bbb8c1472b79ba88
+      size: 2406
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/housing_processed.csv
+      hash: md5
+      md5: f11f7e6138b1e73c274a141b18a21748
+      size: 19779
+    - path: src/train.py
+      hash: md5
+      md5: 4219ce566d6bc539e6f007bd2266d030
+      size: 2037
+    params:
+      params.yaml:
+        train:
+          n_estimators: 200
+          max_depth: 15
+          min_samples_split: 10
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: d3e8517f642d65d5d0b40e2b7b345ab2
+      size: 48101351
