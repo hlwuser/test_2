@@ -1,0 +1,30 @@
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+      - src/preprocess.py
+      - data/raw/Housing.csv
+    outs:
+      - data/processed/housing_processed.csv
+    desc: "Preprocess raw data and create cleaned datasets"
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/processed/housing_processed.csv
+    params:
+      - train
+    outs:
+      - models/model.pkl
+    desc: "Train model on preprocessed data"
+
+  evaluate:
+    cmd: python esrc/valuate.py
+    deps:
+      - src/evaluate.py
+      - models/model.pkl
+    metrics:
+      - metrics/metrics.json:
+          cache: false
+    desc: "Evaluate model performance on test data"

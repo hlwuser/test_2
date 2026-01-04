@@ -1,0 +1,6 @@
+dvc 
+
+pandas 
+sklearn
+dagshub
+mlflow
